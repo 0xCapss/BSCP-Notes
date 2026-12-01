@@ -143,7 +143,21 @@ Pour cela, il faut que le site contienne un comportement qui permettra à l'atta
 3. Il fournit son jeton à la victime dans l'attaque CSRF.
 Le comportement de pose de cookie n'a pas besoin de se trouver dans la même application que la faille CSRF. Toute autre application du même domaine DNS peut servir, si le cookie contrôlé a une portée (scope) adaptée.
 
+**Le jeton est simplement dupliqué dans un cookie (double submit).** Encore une autre variante: Cette fois-ci l'application ne garde aucune trace côté serveur des jetons émis. Elle duplique chaque jeton respectivement dans un cookie et dans un paramètre de requête, puis vérifie seulement si les 2 valeurs correspondent. Cette méthode, dite « double soumission », est préconisée parce qu'elle est simple à mettre en œuvre et évite tout état côté serveur :
+```http
+POST /email/change HTTP/1.1
+Host: vulnerable-website.com
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 68
+Cookie: session=1DQGdzYbOJQzLP7460tfyiv3do7MjyPw; csrf=R8ov2YBfTYmzFyjit8o2hKBuoIjXXVpa
 
+csrf=R8ov2YBfTYmzFyjit8o2hKBuoIjXXVpa&email=wiener@normal-user.com
+
+```
+L'attaque redevient possible si le site offre un moyen de poser un cookie dans le navigateur de la victime. Ici, l'attaquant n'a même pas besoin d'un jeton valide. Il lui suffit de :
+1. Inventer un jeton, au format attendu si le format est vérifié.
+2. Exploiter le comportement de pose de cookie pour placer ce cookie chez la victime.
+3. Transmettre le même jeton à la victime dans l'attaque CSRF.
 ## Labs PortSwigger
 - [ ] Apprentice
 - [ ] Practitioner
@@ -264,6 +278,15 @@ You have two accounts on the application that you can use to help design your at
    ```
    L'ordre importe : le `<img>` déclenche la requête d'injection, `onerror` ne se déclenche qu'après traitement des `Set-Cookie`, puis `submit()` part avec le `csrfKey=<K>` injecté + cookie de session victime + `csrf=<T>` dans le body.
 4. Exploit server : `Store`, puis `Deliver exploit to victim`. Suivre `/deliver-to-victim` si le lab tarde à valider.
+
+### Lab: CSRF where token is duplicated in cookie
+This lab's email change functionality is vulnerable to CSRF. It attempts to use the insecure "double submit" CSRF prevention technique.
+
+To solve the lab, use your exploit server to host an HTML page that uses a CSRF attack to change the viewer's email address.
+
+You can log in to your own account using the following credentials: `wiener:peter`
+
+#### Solution
 
 
 ## Mes notes
