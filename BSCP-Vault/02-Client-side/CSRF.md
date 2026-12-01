@@ -123,6 +123,9 @@ Cookie: session=2yQIDcpia41WrATfjPqvm9tOkDvkMvLm
 
 email=pwned@evil-user.net
 ```
+
+**Le jeton n'est pas lié à la session de l'utilisateur**. Certaines applications ne vérifient pas que le jeton appartient à la même session que l'utilisateur à l'origine de la requête. Elles tiennent un pool de jeton émis et acceptent n'importe quel jeton de ce pool. L'attaqaunt se connecte avec son propre compte, récupère un jeton valide et le glisse dans l'attaque CSRF contre sa victime.
+
 ## Labs PortSwigger
 - [ ] Apprentice
 - [ ] Practitioner
