@@ -137,8 +137,11 @@ Cookie: session=pSJYSScWKpmC60LpFOAHKixuFuM4uXWF; csrfKey=rZHCnSzEp8dbI6atzagGoS
 csrf=RhV7yQDO0xcq9gLEah2WVbmuFqyOq7tY&email=wiener@normal-user.com
 
 ```
-
-
+Pour cela, il faut que le site contienne un comportement qui permettra à l'attaquant de déposer un cookie dans le navigateur de sa victime. L'attaque se déroule ainsi:
+1. L'attaquant se connecte avec son propre compte et obtient un jeton valide avec son cookie associé.
+2. Il exploite le comportement de pose de cookie pour placer son cookie dans le navigateur de la victime.
+3. Il fournit son jeton à la victime dans l'attaque CSRF.
+Le comportement de pose de cookie n'a pas besoin de se trouver dans la même application que la faille CSRF. Toute autre application du même domaine DNS peut servir, si le cookie contrôlé a une portée (scope) adaptée.
 
 
 ## Labs PortSwigger
@@ -226,6 +229,18 @@ You have two accounts on the application that you can use to help design your at
 </html>
 ```
 4. Exploit server : coller dans **responseBody**, **Store**, puis **Deliver exploit to victim**. Le bot admin charge la page, le navigateur envoie le POST avec le cookie admin et le token wiener. Serveur valide le token, serveur n'exige pas que le token appartienne à la session admin, email admin modifié.
+### Lab: CSRF where token is tied to non-session cookie
+This lab's email change functionality is vulnerable to CSRF. It uses tokens to try to prevent CSRF attacks, but they aren't fully integrated into the site's session handling system.
+
+To solve the lab, use your exploit server to host an HTML page that uses a CSRF attack to change the viewer's email address.
+
+You have two accounts on the application that you can use to help design your attack. The credentials are as follows:
+
+- `wiener:peter`
+- `carlos:montoya`
+
+#### Solution
+
 ## Mes notes
 - 
 
