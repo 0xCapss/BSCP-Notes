@@ -18,6 +18,26 @@ GET /email/change?email=pwned@evil-user.net HTTP/1.1
 Host: vulnerable-website.com
 Cookie: session=2yQIDcpia41WrATfjPqvm9tOkDvkMvLm
 ```
+### Contourner les restrictions des cookies SameSite
+- SameSite : mécanisme du navigateur qui décide quand les cookies d'un site sont envoyés dans des requêtes venant d'autres sites. Protection partielle contre le CSRF, les cross-site leaks et certaines failles CORS.
+- Chrome applique SameSite=Lax par défaut depuis 2021 si le site ne précise rien. Les autres navigateurs devraient suivre.
+**Définition du "site" (SameSite)**
+- Site = TLD + 1 niveau du nom de domaine (« TLD+1 »). Exemple : `example.com`.
+- Le schéma d'URL compte aussi : un lien de `http://app.example.com` vers `https://app.example.com` est considéré comme inter-sites par la plupart des navigateurs.
+- eTLD (effective TLD) : prend en compte les suffixes multi-parties traités comme des TLD, par exemple `.co.uk`.
+![](Samesite.png)
+**Site vs Origine**
+- Origine : même schéma + même nom de domaine + même port (le port est souvent déduit du schéma). Plus strict.
+- Site : schéma + TLD+1 seulement. Plus large.
+- Une requête cross-origin peut être same-site, l'inverse est faux.
+
+| De                        | Vers                           | Même site    | Même origine  |
+| ------------------------- | ------------------------------ | ------------ | ------------- |
+| `https://example.com`     | `https://example.com`          | Oui          | Oui           |
+| `https://app.example.com` | `https://intranet.example.com` | Oui          | Non (domaine) |
+| `https://example.com`     | `https://example.com:8080`     | Oui          | Non (port)    |
+| `https://example.com`     | `https://example.co.uk`        | Non (eTLD)   | Non (domaine) |
+| `https://example.com`     | `http://example.com`           | Non (schéma) | Non (schéma)  |
 
 ## Comment détecter
 - 

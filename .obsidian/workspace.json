@@ -156,7 +156,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "BSCP-Vault/01-Server-side/Path-traversal.md",
+                "file": "BSCP-Vault/02-Client-side/CSRF.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -218,7 +218,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "BSCP-Vault/01-Server-side/SQL Injection/Second-order SQL injection.md",
+                "file": "BSCP-Vault/02-Client-side/CSRF.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -238,7 +238,7 @@
             }
           }
         ],
-        "currentTab": 5
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
@@ -262,8 +262,10 @@
       "tags-routes:Open tags routes": false
     }
   },
-  "active": "466f0e8a9eef545a",
+  "active": "e8f728f10f26163a",
   "lastOpenFiles": [
+    "BSCP-Vault/02-Client-side/assets/Samesite.png",
+    "BSCP-Vault/02-Client-side/assets",
     "BSCP-Vault/01-Server-side/SQL Injection/Second-order SQL injection.md",
     "BSCP-Vault/01-Server-side/SQL Injection/SQL injection using out-of-band techniques.md.tmp.280872.89efdfe0a50f",
     "BSCP-Vault/01-Server-side/SQL Injection/SQL injection using out-of-band techniques.md",
@@ -276,7 +278,6 @@
     "BSCP-Vault/01-Server-side/SQL Injection/SQL injection in different contexts.md.tmp.280872.e8d133a2e601",
     "BSCP-Vault/01-Server-side/SQL Injection/SQL injection in different contexts.md.tmp.280872.3a0466d12021",
     "BSCP-Vault/01-Server-side/SQL Injection/SQL injection in different contexts.md.tmp.280872.cd97d75ab5de",
-    "BSCP-Vault/01-Server-side/SQL Injection/SQL injection in different contexts.md.tmp.280872.5527649117fa",
     "BSCP-Vault/01-Server-side/SQL Injection/Blind-SQL-injection.md",
     "BSCP-Vault/01-Server-side/SQL Injection/Blind SQLi - Triggering time delay.md",
     "BSCP-Vault/01-Server-side/SQL Injection/Error-based SQL Injection.md",
