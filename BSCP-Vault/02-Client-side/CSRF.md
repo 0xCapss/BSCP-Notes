@@ -58,7 +58,19 @@ Set-Cookie: session=0F8tgdOhi9ynR1M9wa3ODa; SameSite=Strict
 ***Lax***
 - Le cookie est envoyé en cross-site seulement si les deux conditions sont réunis:
 	- La requête utilise la méthode GET
-	- Elle résulte d'une navigation de haut niveau faite par l
+	- Elle résulte d'une navigation de haut niveau faite par l'utilisateur (clic sur un lien par exemple)
+- Pas de cookie sur les POST cross-site, qui sont les plus exposés au CSRF.
+- Pas non plus de cookie sur les requêtes en arrière plan: scripts, iframes, images et autres ressources.
+***None***
+- `SameSite=None` désactive toutes les restrictions : le cookie est envoyé dans toutes les requêtes vers le site émetteur, y compris celles déclenchées par des sites tiers.
+- Comportement par défaut des navigateurs sans attribut `SameSite`, sauf Chrome (qui applique Lax).
+- Usage légitime : cookie destiné à un contexte tiers qui ne donne pas accès à des données ou fonctions sensibles (cookies de suivi, par exemple).
+- Un cookie en `SameSite=None` ou sans restriction explicite mérite un contrôle : vérifier s'il est vraiment nécessaire. Quand Chrome a introduit Lax par défaut, certains sites ont cassé des fonctionnalités et ont désactivé SameSite sur tous leurs cookies, sensibles compris.
+- Un cookie en `SameSite=None` ou sans restriction explicite mérite un contrôle : vérifier s'il est vraiment nécessaire. Quand Chrome a introduit Lax par défaut, certains sites ont cassé des fonctionnalités et ont désactivé SameSite sur tous leurs cookies, sensibles compris.
+```http
+Set-Cookie: trackingId=0F8tgdOhi9ynR1M9wa3ODa; SameSite=None; Secure
+```
+
 ## Comment détecter
 - 
 
