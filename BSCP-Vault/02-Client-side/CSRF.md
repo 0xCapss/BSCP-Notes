@@ -39,6 +39,20 @@ Cookie: session=2yQIDcpia41WrATfjPqvm9tOkDvkMvLm
 | `https://example.com`     | `https://example.co.uk`        | Non (eTLD)   | Non (domaine) |
 | `https://example.com`     | `http://example.com`           | Non (schéma) | Non (schéma)  |
 
+**Fonctionnement de SameSite**
+- Avant SameSite : le navigateur envoyait les cookies à chaque requête vers le domaine émetteur, même déclenchée par un site tiers.
+- SameSite permet au navigateur et au propriétaire du site de limiter les requêtes intersites qui incluent un cookie donné. Sans cookie de session, le CSRF échoue.
+- Trois niveaux de restriction, pris en charge par tous les navigateurs majeurs : `Strict`, `Lax`, `None`.
+- Le développeur fixe le niveau par cookie, via l'attribut `SameSite` dans l'en-tête de réponse `Set-Cookie` :
+```http
+Set-Cookie: session=0F8tgdOhi9ynR1M9wa3ODa; SameSite=Strict
+```
+- Aucun niveau ne garantit une immunité totale contre le CSRF
+- Sans attribut `SameSite`, Chrome applique `Lax` par défaut : le cookie n'est envoyé en cross-site que sous conditions précises.
+
+**Niveaux de restriction**
+***Strict***
+- 
 ## Comment détecter
 - 
 
