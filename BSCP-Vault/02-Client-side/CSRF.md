@@ -390,6 +390,25 @@ You can log in to your own account using the following credentials: `wiener:pete
    ```
    La valeur `fake` est arbitraire, elle doit juste être identique dans l'URL d'injection et dans le champ du formulaire. `onerror` garantit que le `Set-Cookie: csrf=fake` est traité par le navigateur avant le `submit()`.
 4. Exploit server : `Store`, puis `Deliver exploit to victim`. Suivre `/deliver-to-victim` si le lab tarde à valider.
+### Lab: SameSite Lax bypass via method override
+This lab's change email function is vulnerable to CSRF. To solve the lab, perform a CSRF attack that changes the victim's email address. You should use the provided exploit server to host your attack.
+
+You can log in to your own account using the following credentials: `wiener:peter`
+#### Solution
+1. Le cookie session est SameSite=Lax (ou pas d'attribut → Lax par défaut Chrome).
+2. POST /my-account/change-email est protégé par un token CSRF valide.
+3. L'appli tourne sur un framework (Symfony-like) qui accepte le paramètre _method pour surcharger la méthode HTTP de routage. Un GET ...?_method=POST est routé sur le handler POST, mais côté navigateur reste une requête GET.
+4. Lax autorise les cookies sur une navigation top-level en GET → le cookie session part.
+5. Sur ce handler "POST virtuel", le token CSRF n'est pas vérifié (c'est la deuxième faille : la validation du token dépend du vrai verbe HTTP, pas du verbe routé). D'où le bypass.
+```html
+<script>
+    document.location = "https://LAB-ID.web-security-academy.net/my-account/change-email?_method=POST&email=pwned@attacker.net";
+</script>
+
+```
+
+
+
 
 
 ## Mes notes
