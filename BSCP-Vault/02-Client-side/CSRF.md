@@ -88,6 +88,15 @@ document.location = 'https://vulnerable-website.com/account/transfer-payment?rec
     <input type="hidden" name="amount" value="1000000">
 </form>
 ```
+
+**Contourner Strict avec des gadgets du site**
+- Un cookie `SameSite=Strict` n'est inclus dans aucune requête cross-site.
+- Contournement possible si on trouve un gadget qui génère une requête secondaire au sein du même site (donc envoyée avec le cookie).
+- Gadget typique : une redirection côté client dont la cible est construite dynamiquement à partir d'entrées contrôlables par l'attaquant (paramètres d'URL, par exemple).
+- Pour le navigateur, une redirection côté client n'est pas une redirection : la requête qui en résulte est une requête ordinaire, autonome et same-site. Elle inclut donc tous les cookies du site, quelles que soient les restrictions SameSite.
+- Si on manipule le gadget pour déclencher une requête secondaire malveillante, on contourne entièrement SameSite.
+- Impossible avec une redirection côté serveur : le navigateur sait que la requête suivante découle d'une requête cross-site et applique les restrictions de cookies.
+
 ## Comment détecter
 - 
 
