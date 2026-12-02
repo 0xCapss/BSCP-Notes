@@ -52,7 +52,13 @@ Set-Cookie: session=0F8tgdOhi9ynR1M9wa3ODa; SameSite=Strict
 
 **Niveaux de restriction**
 ***Strict***
-- 
+- Le cookie n'est envoyé dans aucune requête cross-site : si le site cible n'est pas celui de la barre d'adresse, il est omis.
+- Recommandé pour les cookies qui permettent de modifier des données ou d'accéder à des pages réservées aux utilisateurs authentifiés.
+- Option la plus sûre, mais dégrade l'expérience utilisateur quand une fonctionnalité cross-site est souhaitée.
+***Lax***
+- Le cookie est envoyé en cross-site seulement si les deux conditions sont réunis:
+	- La requête utilise la méthode GET
+	- Elle résulte d'une navigation de haut niveau faite par l
 ## Comment détecter
 - 
 
