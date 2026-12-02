@@ -8,8 +8,8 @@ statut: en cours
 ## En bref
 - Définition : un site externe pousse le navigateur de la victime à émettre une requête authentifiée vers l'application cible à son insu.
 - Cause : l'application s'appuie sur un cookie de session ajouté automatiquement par le navigateur, sans preuve supplémentaire que la requête vient bien du site légitime.
-- Impact : la victime exécute une action sensible qu'elle n'a pas déclenchée (changer son e-mail, son mot de passe, faire un virement). Sur un compte à privilèges, cela peut suffire à prendre la main sur l'application.
-- Conditions cumulatives : une action intéressante, une authentification basée uniquement sur le cookie, aucun paramètre que l'attaquant ne puisse deviner.
+- Impact : la victime exécute une action sensible qu'elle n'a pas déclenchée (changement d'adresse e-mail, de mot de passe, virement). Sur un compte à privilèges, cela peut suffire à prendre la main sur l'application.
+- Conditions cumulatives : une action pertinente, une authentification basée uniquement sur le cookie, aucun paramètre que l'attaquant ne puisse deviner.
 
 ## Comprendre
 
@@ -20,9 +20,9 @@ Une faille CSRF n'existe que si les trois tiennent ensemble.
 3. Aucun paramètre imprévisible. L'attaquant doit pouvoir construire la requête sans rien deviner (sans connaître le mot de passe actuel, par exemple).
 
 ### Trois défenses principales
-- Jeton CSRF : valeur unique, secrète et imprévisible, générée côté serveur et exigée sur chaque action sensible. C'est la protection centrale, à condition d'être correctement implémentée.
+- Jeton CSRF : valeur imprévisible, propre à la session, générée côté serveur et exigée sur chaque action sensible. Protection la plus solide quand elle est bien implémentée.
 - Cookie `SameSite` : le navigateur refuse d'envoyer un cookie de session sur certaines requêtes cross-site, selon l'attribut `Strict`, `Lax` ou `None`.
-- Validation du `Referer` : le serveur vérifie que la requête provient de son propre domaine. Moins efficace, souvent contournable.
+- Validation du `Referer` : le serveur vérifie que la requête provient de son propre domaine. Souvent contournable, ne tient pas seule.
 
 ### Site vs origine
 La notion de "site" dans SameSite est plus large que celle d'"origine" dans la same-origin policy.
@@ -48,6 +48,8 @@ Une requête peut être same-site tout en étant cross-origin. Deux sous-domaine
 
 Un cookie sans attribut `SameSite` prend `Lax` dans Chrome, mais garde l'ancien comportement `None` dans certains serveurs ou navigateurs non à jour. Vérifier le comportement réel plutôt que la documentation.
 
+Chrome tolère pendant deux minutes l'envoi d'un cookie fraîchement posé sans attribut sur un POST top-level cross-site, le temps que le serveur mette à jour la session. Cette fenêtre peut suffire à faire passer un POST qui serait refusé plus tard.
+
 ### Jeton CSRF en pratique
 Transmission typique dans un champ caché de formulaire :
 ```html
@@ -57,7 +59,7 @@ Transmission typique dans un champ caché de formulaire :
     <button type='submit'>Update email</button>
 </form>
 ```
-Le serveur refuse l'action si le jeton reçu ne correspond pas au jeton lié à la session en cours. Bien implémenté, c'est la défense la plus solide. Les failles qui permettent de la contourner viennent presque toutes d'un lien incorrect entre jeton et session.
+Le serveur refuse l'action si le jeton reçu ne correspond pas au jeton lié à la session en cours. Les failles qui permettent de contourner cette défense viennent presque toutes d'un lien incorrect entre jeton et session.
 
 ### Générer l'exploit avec Burp
 Le générateur intégré à Burp Suite Professional évite d'écrire le HTML à la main :
@@ -74,7 +76,7 @@ Le générateur intégré à Burp Suite Professional évite d'écrire le HTML à
 | Jeton validé seulement en POST | GET contourne la validation | la route accepte GET | Practitioner |
 | Jeton validé seulement si présent | supprimer le paramètre contourne | validation conditionnelle | Practitioner |
 | Jeton non lié à la session | injecter le jeton d'un autre compte | pool de jetons partagé | Practitioner |
-| Jeton lié à un cookie annexe | injection de cookie + jeton attaquant | token lié à `csrfKey` au lieu de `session` | Practitioner |
+| Jeton lié à un cookie annexe | injection de cookie + jeton attaquant | jeton lié à `csrfKey` au lieu de `session` | Practitioner |
 | Jeton dupliqué dans un cookie (double submit) | poser cookie et paramètre à la même valeur arbitraire | aucun état serveur | Practitioner |
 | SameSite Lax, method override | GET top-level `?_method=POST` | framework qui lit le pseudo-verbe | Practitioner |
 | SameSite Strict, redirection côté client | gadget same-site qui construit l'URL | redirection JS à paramètre contrôlé | Practitioner |
@@ -110,7 +112,7 @@ Checklist ordonnée pour une revue CSRF en examen, à faire endpoint par endpoin
 	- `SameSite=Lax` ou défaut Chrome : POST cross-site bloqué. GET top-level via `document.location =` ou `<form method="GET">`, et `?_method=POST` si routé.
 	- `SameSite=Strict` : gadget same-site (redirection côté client, open-redirect, XSS sur sous-domaine) qui déclenche la requête cible depuis le site.
 	- `<img src=...>` envoie les cookies `SameSite=None`, pas ceux en `Lax` ou `Strict` : sous-ressource, pas navigation top-level.
-6. Noter status et corps à chaque envoi. Le premier `302` sur une variante défensive désactivée signe la faille.
+6. Noter status et corps à chaque envoi. Un `302` sur une variante défensive désactivée confirme la faille correspondante.
 
 ## Comment exploiter (principe)
 
@@ -135,9 +137,9 @@ Si l'action accepte GET, une ligne suffit :
 
 ### Chaînage pour contourner une défense
 Quand une seule requête ne suffit pas (jeton lié à un cookie annexe, double submit), l'exploit chaîne :
-1. Pose du cookie attaquant chez la victime via CRLF, XSS sous-domaine ou application sœur.
+1. Pose du cookie attaquant chez la victime via CRLF dans un en-tête reflété, XSS sur un sous-domaine, ou application sœur qui partage le domaine parent.
 2. Soumission du formulaire CSRF classique une fois le cookie posé.
-L'ordre importe : déclencher la pose du cookie avant le `submit()`, souvent via `onerror` d'un `<img>` qui échoue à charger.
+L'ordre importe : déclencher la pose du cookie avant le `submit()`, souvent via `onerror` d'un `<img>` qui échoue à charger. La pose doit viser le même nom de cookie que celui que la cible vérifie, avec une portée (Domain, Path) qui couvre l'endpoint attaqué.
 
 ### Livraison à la victime
 - HTML hébergé sur l'exploit server PortSwigger, puis `Deliver exploit to victim` pour notifier le bot.
@@ -170,8 +172,6 @@ L'ordre importe : déclencher la pose du cookie avant le `submit()`, souvent via
 | `postId=1/../../my-account/change-email?email=a@b.c%26submit=1` sur la page de redirection | `Strict`, gadget de redirection côté client | la redirection est émise depuis le site, le cookie part | GET obligatoire, le chemin doit être repris tel quel par le script |
 | script reflété sur `SIBLING` qui ouvre `new WebSocket("wss://LAB/chat")` | `Strict`, handshake sans jeton | messages privés reçus, à exfiltrer vers `EXPLOIT` | exige une XSS sur un domaine same-site, handshake protégé par jeton : échec |
 
-Chrome applique `Lax` par défaut aux cookies sans attribut, avec une tolérance de 2 minutes pour les POST top-level après la pose du cookie.
-
 ### Bypass de validation du Referer
 | Payload | Contexte | Signal attendu | Limites |
 | --- | --- | --- | --- |
@@ -194,12 +194,6 @@ Chrome applique `Lax` par défaut aux cookies sans attribut, avec une tolérance
 | `%3b` | `;` | dans un `Set-Cookie` injecté, pour attacher `SameSite=None` à la même directive |
 | `%3F` | `?` | dans un chemin, pour qu'une query reste dans la valeur après normalisation |
 | `%0d%0a` | CRLF | pour créer un nouvel en-tête dans une valeur reflétée |
-
-### Techniques d'injection de cookie pour CSRF
-- CRLF dans un paramètre reflété dans un en-tête de réponse.
-- XSS sur un sous-domaine, qui peut écrire un cookie valable pour le domaine parent.
-- Pose via une application sœur qui partage le domaine parent.
-- La pose doit viser le même nom de cookie que celui que la cible vérifie, et la portée (Domain, Path) doit couvrir l'endpoint.
 
 ## Pièges et points d'attention BSCP
 - Tester l'exploit sur soi avec `View exploit` avant `Deliver exploit to victim`. Un auto-submit qui échoue silencieusement ne renvoie rien côté bot.
@@ -231,7 +225,7 @@ Chrome applique `Lax` par défaut aux cookies sans attribut, avec une tolérance
 - Le flag `Secure` est obligatoire avec `None` dans les navigateurs récents.
 
 ### Validation du Referer
-- Comparer l'origine complète (schéma + host + port), pas une sous-chaîne, pas un préfixe.
+- Comparer l'origine complète (schéma + host + port), jamais par sous-chaîne ni préfixe.
 - Rejeter les requêtes sans Referer, sauf cas documentés.
 - Ne jamais être la seule défense : combiner avec un jeton.
 
