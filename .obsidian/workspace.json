@@ -262,8 +262,9 @@
       "tags-routes:Open tags routes": false
     }
   },
-  "active": "e8f728f10f26163a",
+  "active": "466f0e8a9eef545a",
   "lastOpenFiles": [
+    "BSCP-Vault/02-Client-side/CSRF.md.tmp.30516.4c4c5b156703",
     "BSCP-Vault/02-Client-side/assets/Samesite.png",
     "BSCP-Vault/02-Client-side/assets",
     "BSCP-Vault/01-Server-side/SQL Injection/Second-order SQL injection.md",
