@@ -12,7 +12,9 @@ statut: à faire
 ![](WebSockets.png)
 
 ## Types et variantes
-- 
+### Vulnérabilités liées au WebSocket
+- Toute faille web peut apparaitre via du WebSockets:
+	- Les entrées utilisateurs 
 
 ## Comment détecter
 - Détecter une faille WebSocket revient à manipuler les WebSockets d'une façon que l'application n'attends pas avec BurpSuite.
@@ -30,6 +32,12 @@ statut: à faire
 	- élargir la surface d'attaque.
 	- Une attaque casse la connexion et il faut en rouvrir une.
 	- Les tokens ou autre données de la requête de la handshake initiale sont périmés et doivent être mis à jour.
+- Pour cela dans Burpsuite:
+	- Envoyer un message WebSocket au Repeater.
+	- Cliquer sur l'icône en forme de crayon à coté de l'URL de la WebSocket. L'assistant permet de se connecter à une WebSocket déjà connecté, de cloner une connexion, ou de se reconnecter.
+	- Pour un clone ou une reconnexion, l'assistant affiche tous les détails de la requête de handshake: les modifier avant l'envoi.
+	- Clic sur Connect: Burp tente le handshake configuré et affiche le résultat. Si la nouvelle connexion est établie, on peut s'en servir pour envoyer des nouveaux messages dans Repeater.
+- 
 ## Comment exploiter (principe)
 - 
 
