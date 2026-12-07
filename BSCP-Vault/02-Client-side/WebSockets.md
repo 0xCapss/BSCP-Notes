@@ -31,7 +31,9 @@ statut: à faire
 ```json
 {"message":"<img src=1 onerror='alert(1)'>"}
 ```
-
+### Exploiter en altérant le handshake
+Certaines failles WebSocket ne se détectent pas et ne s'exploite qu'en manipulant le handshake. Elles proviennent souvent de défauts de conceptions:
+- Confiance mal placée dans les en-têtes HTTP pour des décisions pour des décisions de sécurité, comme
 ## Comment détecter
 - Détecter une faille WebSocket revient à manipuler les WebSockets d'une façon que l'application n'attends pas avec BurpSuite.
 - Burp permet de :
