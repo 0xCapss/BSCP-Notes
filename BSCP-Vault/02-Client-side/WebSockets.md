@@ -36,6 +36,8 @@ Certaines failles WebSocket ne se détectent pas et ne s'exploite qu'en manipula
 - Confiance mal placée dans les en-têtes HTTP pour des décisions pour des décisions de sécurité, comme `X-Forwarded-For`.
 - Faille dans la gestion de session: le contexte de session de messages WebSocket est généralement celui du message de handshake.
 - Surface d'attaque introduite par les en-têtes HTTP personnalisés de l'application.
+### Cross-site WebSocket hijacking (CSWSH)
+- Principe: l'att
 
 ## Comment détecter
 - Détecter une faille WebSocket revient à manipuler les WebSockets d'une façon que l'application n'attends pas avec BurpSuite.
