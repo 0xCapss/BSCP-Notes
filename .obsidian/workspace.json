@@ -69,12 +69,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "BSCP-Vault/02-Client-side/WebSockets.md",
+                "file": "BSCP-Vault/04-Essential-skills/Payloads-cheatsheet.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "WebSockets"
+              "title": "Payloads-cheatsheet"
             }
           }
         ],
@@ -218,7 +218,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "BSCP-Vault/02-Client-side/WebSockets.md",
+                "file": "BSCP-Vault/04-Essential-skills/Payloads-cheatsheet.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -264,25 +264,29 @@
   },
   "active": "466f0e8a9eef545a",
   "lastOpenFiles": [
+    "lessons/README.md",
+    "BSCP-Vault/00-Index.md",
+    "BSCP-Vault/02-Client-side/WebSockets.md",
+    "BSCP-Vault/02-Client-side/WebSockets.md.tmp.51327.bba0e2ceb69f",
+    "BSCP-Vault/02-Client-side/WebSockets/WebSockets-CSWSH.md",
+    "BSCP-Vault/02-Client-side/WebSockets/WebSockets-CSWSH.md.tmp.51327.35dc58075411",
+    "BSCP-Vault/02-Client-side/WebSockets/WebSockets-altering-handshake.md",
+    "BSCP-Vault/02-Client-side/WebSockets/WebSockets-altering-handshake.md.tmp.51327.f1ff3ed739e9",
+    "BSCP-Vault/02-Client-side/WebSockets/WebSockets-altering-messages.md",
+    "BSCP-Vault/02-Client-side/WebSockets/WebSockets-altering-messages.md.tmp.51327.5d88fe9e1ffc",
+    "BSCP-Vault/02-Client-side/WebSockets",
     "BSCP-Vault/02-Client-side/WebSockets.md.tmp.51327.ea183e8c38be",
     "BSCP-Vault/02-Client-side/WebSockets.md.tmp.51327.e732db3b7883",
     "BSCP-Vault/02-Client-side/WebSockets.md.tmp.51327.7fc44b444a09",
     "BSCP-Vault/02-Client-side/WebSockets.md.tmp.51327.e8d4af83e402",
     "BSCP-Vault/02-Client-side/assets/WebSockets.png",
     "BSCP-Vault/02-Client-side/assets/Pasted image 20261207152554.png",
-    "BSCP-Vault/02-Client-side/WebSockets.md",
     "BSCP-Vault/02-Client-side/CSRF/CSRF-injection-cookie.md",
     "BSCP-Vault/02-Client-side/CSRF/CSRF.md",
     "BSCP-Vault/02-Client-side/CSRF/CSRF-bypass-referer.md",
     "BSCP-Vault/02-Client-side/CSRF/CSRF-bypass-samesite.md",
     "BSCP-Vault/02-Client-side/CSRF/CSRF-bypass-jeton.md",
     "BSCP-Vault/02-Client-side/CSRF.md.tmp.30516.9027d4d5ba79",
-    "BSCP-Vault/02-Client-side/CSRF.md.tmp.30516.3cc0fdcd451b",
-    "BSCP-Vault/04-Essential-skills/Payloads-cheatsheet.md.tmp.30516.d4ba7ebc46ab",
-    "BSCP-Vault/04-Essential-skills/Payloads-cheatsheet.md.tmp.30516.d09cd2ba1232",
-    "BSCP-Vault/02-Client-side/CSRF.md.tmp.30516.b969c7d2c880",
-    "BSCP-Vault/02-Client-side/CSRF/CSRF-injection-cookie.md.tmp.30516.2468cbcb2c9f",
-    "BSCP-Vault/02-Client-side/CSRF.md.tmp.30516.7579eb1edcd9",
     "BSCP-Vault/02-Client-side/assets/Samesite.png",
     "BSCP-Vault/01-Server-side/SQL Injection/Second-order SQL injection.md",
     "BSCP-Vault/01-Server-side/SQL Injection/SQL injection using out-of-band techniques.md",
@@ -299,10 +303,6 @@
     "BSCP-Vault/01-Server-side/Business-logic.md",
     "BSCP-Vault/04-Essential-skills/Payloads-cheatsheet.md",
     "Using-Burp-Suite.md",
-    "BSCP-Vault/01-Server-side/SSRF/SSRF-aveugle.md",
-    "BSCP-Vault/01-Server-side/SSRF/SSRF-systemes-back-end.md",
-    "BSCP-Vault/01-Server-side/SSRF/SSRF-surfaces-cachees.md",
-    "BSCP-Vault/01-Server-side/SSRF/SSRF-serveur-local.md",
     "BSCP-Vault/01-Server-side/assets/SSRF.png",
     "BSCP-Vault/assets/learning-path.png",
     "BSCP-Vault/assets/dashboard.png",
