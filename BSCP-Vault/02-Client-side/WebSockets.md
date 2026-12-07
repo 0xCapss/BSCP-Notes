@@ -20,8 +20,16 @@ statut: à faire
 	- Intercepter et modifier les messages WebSocket.
 	- Rejouer et générer de nouveaux messages WebSockets
 	- Manipuler les connexions WebSockets.
-	- 
-
+### Intercepter et modifier avec Burp Proxy
+1. Ouvrir le navigateur Burp.
+2. Utiliser la fonctionnalité de l'application qui passe par WebSocket. Vérifier qu'elle l'utilise bien : des entrées apparaissent dans l'onglet WebSockets history de Burp Proxy.
+3. Dans Proxy/Intercept, activer l'interception
+4. Chaque message WebSocket (client vers serveur ou serveur vers client) s'affiche dans intercept: on peut le lire ou le modifier.
+### Manipuler la connexion (handshake)
+- Il faut parfois manipuler le handshake qui établit la connexion WebSocket dans trois cas:
+	- élargir la surface d'attaque.
+	- Une attaque casse la connexion et il faut en rouvrir une.
+	- Les tokens ou autre données de la requête de la handshake initiale sont périmés et doivent être mis à jour.
 ## Comment exploiter (principe)
 - 
 
