@@ -15,7 +15,12 @@ statut: à faire
 - 
 
 ## Comment détecter
-- 
+- Détecter une faille WebSocket revient à manipuler les WebSockets d'une façon que l'application n'attends pas avec BurpSuite.
+- Burp permet de :
+	- Intercepter et modifier les messages WebSocket.
+	- Rejouer et générer de nouveaux messages WebSockets
+	- Manipuler les connexions WebSockets.
+	- 
 
 ## Comment exploiter (principe)
 - 
