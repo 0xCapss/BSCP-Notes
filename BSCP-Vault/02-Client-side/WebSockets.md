@@ -36,6 +36,11 @@ Certaines failles WebSocket ne se détectent pas et ne s'exploite qu'en manipula
 - Confiance mal placée dans les en-têtes HTTP pour des décisions pour des décisions de sécurité, comme `X-Forwarded-For`.
 - Faille dans la gestion de session: le contexte de session de messages WebSocket est généralement celui du message de handshake.
 - Surface d'attaque introduite par les en-têtes HTTP personnalisés de l'application.
+
+Si le handshake est vulnérable au CSRF, la page de l'attaquant ouvre une WebSocket cross-site vers le site vulnérable. La suite dépend entièrement de la logique de l'application et de son usage des WebSockets. L'attaquant peut :
+- envoyer des messages WebSocket pour effectuer des actions non autorisées au nom de la victime ;
+- envoyer des messages WebSocket pour récupérer des données sensibles ;
+- parfois, simplement attendre les messages entrants qui contiennent des données sensibles.
 ### Cross-site WebSocket hijacking (CSWSH)
 - **Principe**: l'attaquant établie une connexion WebSocket cross-site depuis un site qu'il contrôle. C'est une faille CSRF sur le handshake WebSocket.
 - **Impact**: actions privilégiées au nom de la victime, ou capture de données sensible auxquelles il a accès.
@@ -51,7 +56,19 @@ Certaines failles WebSocket ne se détectent pas et ne s'exploite qu'en manipula
 	- Rejouer et générer de nouveaux messages WebSockets
 	- Manipuler les connexions WebSockets.
 ### Détecter un CSWSH
-- Le CSWSH état un CSRF sur le handshake, la première étape est d'examiner les handshakes WebSockets de l'appli
+- Le CSWSH état un CSRF sur le handshake, la première étape est d'examiner les handshakes WebSockets de l'application et de vérifier s'ils sont protégés contre le CSRF.
+- Chercher un message de handshake qui repose uniquement sur des cookies HTTP pour la session et ne contient aucun jeton ni autre valeur imprévisible dans ses paramètres.
+- Ce handshake est vulnérable au CSRF: le jeton de session ne passe que par un cookie.
+```http
+GET /chat HTTP/1.1
+Host: normal-website.com
+Sec-WebSocket-Version: 13
+Sec-WebSocket-Key: wDqumtseNBJdhkihL6PW7w==
+Connection: keep-alive, Upgrade
+Cookie: session=KOsEJNuflw4Rd9BDNrVmvwBF9rEijeE2
+Upgrade: websocket
+```
+- `Sec-WebSocket-Key` contient une valeur aléatoire qui évite les erreurs de proxys avec cache. Il ne sert ni à l'authentification ni à la gestion de session, donc ne compte pas comme protection CSRF.
 ### Intercepter et modifier avec Burp Proxy
 1. Ouvrir le navigateur Burp.
 2. Utiliser la fonctionnalité de l'application qui passe par WebSocket. Vérifier qu'elle l'utilise bien : des entrées apparaissent dans l'onglet WebSockets history de Burp Proxy.
@@ -115,10 +132,14 @@ X-Forwarded-For: 1.1.1.1
 <img src=1 onerror='alert(1)'>
 7. Le lab bascule en Solved dès que le bot support agent lit le transcript.
 
-## Mes notes
-- 
+
+
+
 
 ## Liens
 - [[XSS]]
 - [[DOM-based]]
 - [[CSRF]]
+
+
+### dzd
