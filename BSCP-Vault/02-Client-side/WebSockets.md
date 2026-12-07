@@ -14,7 +14,23 @@ statut: à faire
 ## Types et variantes
 ### Vulnérabilités liées au WebSocket
 - Toute faille web peut apparaitre via du WebSockets:
-	- Les entrées utilisateurs 
+	- Les entrées utilisateur envoyées au serveur peuvent être traitées de façon non sécurisée comme la SQLi, XXE, ...
+	- Certaines failles (blind) via WebSocket ne se détectent pas qu'avec des techniques (OAST).
+	- Si des données contrôlées par l'attaquant sont relayées à d'autres utilisateurs via WebSocket, cela peut mener à des XSS ou à d'autres failles côté client.
+### Exploiter en altérant les messages
+- La plupart des failles liées aux entrées se repèrent et s'exploitent en modifiant le contenu des messages WebSocket.
+	- Exemple: un chat envoie les messages via WebSocket:
+```json
+{"message":"Bonjour Carlos"}
+```
+- Le serveur relaie le contenu à l'autre utilisateur, qui l'affiche ainsi :
+```html
+<td>Bonjour Carlos</td>
+```
+- Sans autre traitement des entrées ni protection, l'attaquant obtient un XSS (PoC) avec ce message :
+```json
+{"message":"<img src=1 onerror='alert(1)'>"}
+```
 
 ## Comment détecter
 - Détecter une faille WebSocket revient à manipuler les WebSockets d'une façon que l'application n'attends pas avec BurpSuite.
@@ -53,7 +69,19 @@ statut: à faire
 - [ ] Expert
 
 ## Journal des labs
-- 
+### Lab: Manipulating WebSocket messages to exploit vulnerabilities
+This online shop has a live chat feature implemented using WebSockets.
+Chat messages that you submit are viewed by a support agent in real time.
+To solve the lab, use a WebSocket message to trigger an `alert()` popup in the support agent's browser.
+#### Solution
+1. Click "Live chat" and send a chat message.
+2. In Burp Proxy, go to the WebSockets history tab, and observe that the chat message has been sent via a WebSocket message.
+3. Using the browser, send a new message containing a `<` character.
+4. In Burp Proxy, find the corresponding WebSocket message and observe that the `<` has been HTML-encoded by the client before sending.
+5. Ensure that Burp Proxy is configured to intercept WebSocket messages, then send another chat message.
+6. Edit the intercepted message to contain the following payload:
+    `<img src=1 onerror='alert(1)'>`
+7. Observe that an alert is triggered in the browser. This will also happen in the support agent's browser
 
 ## Mes notes
 - 
