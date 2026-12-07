@@ -91,6 +91,17 @@ To solve the lab, use a WebSocket message to trigger an `alert()` popup in the s
 This online shop has a live chat feature implemented using WebSockets.
 It has an aggressive but flawed XSS filter.
 To solve the lab, use a WebSocket message to trigger an `alert()` popup in the support agent's browser.
+#### Solution
+1. Dans Burp browser, visiter /chat. Une erreur 401 "This address is blacklisted" s'affiche. C'est normal, c'est le point à bypass.
+2. Dans Proxy > HTTP history, trouver la requête GET /chat qui a renvoyé 401. Clic droit → Send to Repeater.
+3. Dans Repeater, ajouter la ligne d'en-tête :
+X-Forwarded-For: 1.1.1.1
+   Envoyer. Tu obtiens 200 avec le HTML du chat et le formulaire qui pointe vers wss://<lab>/chat.
+4. Toujours dans la requête du Repeater (celle avec X-Forwarded-For: 1.1.1.1), clic droit → Send to Repeater as WebSocket (ou "Upgrade to WebSocket" selon la version de Burp).
+5. Dans le nouvel onglet WebSocket, le handshake porte déjà X-Forwarded-For: 1.1.1.1. Cliquer Connect. Le serveur répond 101 Switching Protocols.
+6. Dans la zone Message du Repeater WS, envoyer :
+<img src=1 onerror='alert(1)'>
+7. Le lab bascule en Solved dès que le bot support agent lit le transcript.
 
 ## Mes notes
 - 
