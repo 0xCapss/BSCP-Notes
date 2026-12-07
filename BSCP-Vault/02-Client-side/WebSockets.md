@@ -33,7 +33,10 @@ statut: à faire
 ```
 ### Exploiter en altérant le handshake
 Certaines failles WebSocket ne se détectent pas et ne s'exploite qu'en manipulant le handshake. Elles proviennent souvent de défauts de conceptions:
-- Confiance mal placée dans les en-têtes HTTP pour des décisions pour des décisions de sécurité, comme
+- Confiance mal placée dans les en-têtes HTTP pour des décisions pour des décisions de sécurité, comme `X-Forwarded-For`.
+- Faille dans la gestion de session: le contexte de session de messages WebSocket est généralement celui du message de handshake.
+- Surface d'attaque introduite par les en-têtes HTTP personnalisés de l'application.
+
 ## Comment détecter
 - Détecter une faille WebSocket revient à manipuler les WebSockets d'une façon que l'application n'attends pas avec BurpSuite.
 - Burp permet de :
@@ -84,6 +87,10 @@ To solve the lab, use a WebSocket message to trigger an `alert()` popup in the s
 6. Edit the intercepted message to contain the following payload:
     `<img src=1 onerror='alert(1)'>`
 7. Observe that an alert is triggered in the browser. This will also happen in the support agent's browser
+### Lab: Manipulating the WebSocket handshake to exploit vulnerabilities
+This online shop has a live chat feature implemented using WebSockets.
+It has an aggressive but flawed XSS filter.
+To solve the lab, use a WebSocket message to trigger an `alert()` popup in the support agent's browser.
 
 ## Mes notes
 - 
