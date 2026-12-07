@@ -69,12 +69,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "BSCP-Vault/04-Essential-skills/Payloads-cheatsheet.md",
+                "file": "BSCP-Vault/01-Server-side/SSRF/SSRF-systemes-back-end.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "Payloads-cheatsheet"
+              "title": "SSRF-systemes-back-end"
             }
           }
         ],
@@ -218,7 +218,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "BSCP-Vault/04-Essential-skills/Payloads-cheatsheet.md",
+                "file": "BSCP-Vault/01-Server-side/SSRF/SSRF-systemes-back-end.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -262,8 +262,28 @@
       "tags-routes:Open tags routes": false
     }
   },
-  "active": "466f0e8a9eef545a",
+  "active": "8358b9c67e7a52f7",
   "lastOpenFiles": [
+    "BSCP-Vault/02-Client-side/WebSockets/WebSockets-CSWSH.md.tmp.51327.3c3a41d46f2c",
+    "BSCP-Vault/02-Client-side/WebSockets/WebSockets-CSWSH.md.tmp.51327.594295912f6b",
+    "BSCP-Vault/02-Client-side/WebSockets/WebSockets-altering-handshake.md.tmp.51327.8916facb6b2f",
+    "BSCP-Vault/02-Client-side/WebSockets/WebSockets-altering-messages.md.tmp.51327.539a95f2bb93",
+    "BSCP-Vault/01-Server-side/SSRF/SSRF-surfaces-cachees.md",
+    "BSCP-Vault/01-Server-side/SSRF/SSRF-serveur-local.md",
+    "BSCP-Vault/01-Server-side/SSRF/SSRF-redirection-ouverte.md",
+    "BSCP-Vault/01-Server-side/SSRF/SSRF-filtre-liste-noire.md",
+    "BSCP-Vault/04-Essential-skills/Payloads-cheatsheet.md.tmp.51327.7886dea6dc64",
+    "BSCP-Vault/01-Server-side/SSRF/SSRF-filtre-liste-blanche.md",
+    "BSCP-Vault/01-Server-side/SSRF/SSRF-aveugle.md",
+    "BSCP-Vault/01-Server-side/SSRF/SSRF.md",
+    "BSCP-Vault/03-Advanced/SSTI.md",
+    "BSCP-Vault/03-Advanced/Web-cache-poisoning.md",
+    "BSCP-Vault/03-Advanced/Web-LLM-attacks.md",
+    "BSCP-Vault/04-Essential-skills/Payloads-cheatsheet.md",
+    "BSCP-Vault/04-Essential-skills/Payloads-cheatsheet.md.tmp.51327.4b08ad5c890d",
+    "BSCP-Vault/02-Client-side/WebSockets/WebSockets-CSWSH.md.tmp.51327.1b90fd4874ed",
+    "BSCP-Vault/02-Client-side/WebSockets/WebSockets-altering-handshake.md.tmp.51327.57c05da4c38a",
+    "BSCP-Vault/02-Client-side/WebSockets/WebSockets-altering-messages.md.tmp.51327.503dae915bc3",
     "lessons/README.md",
     "BSCP-Vault/00-Index.md",
     "BSCP-Vault/02-Client-side/WebSockets.md",
@@ -271,14 +291,7 @@
     "BSCP-Vault/02-Client-side/WebSockets/WebSockets-CSWSH.md",
     "BSCP-Vault/02-Client-side/WebSockets/WebSockets-CSWSH.md.tmp.51327.35dc58075411",
     "BSCP-Vault/02-Client-side/WebSockets/WebSockets-altering-handshake.md",
-    "BSCP-Vault/02-Client-side/WebSockets/WebSockets-altering-handshake.md.tmp.51327.f1ff3ed739e9",
     "BSCP-Vault/02-Client-side/WebSockets/WebSockets-altering-messages.md",
-    "BSCP-Vault/02-Client-side/WebSockets/WebSockets-altering-messages.md.tmp.51327.5d88fe9e1ffc",
-    "BSCP-Vault/02-Client-side/WebSockets",
-    "BSCP-Vault/02-Client-side/WebSockets.md.tmp.51327.ea183e8c38be",
-    "BSCP-Vault/02-Client-side/WebSockets.md.tmp.51327.e732db3b7883",
-    "BSCP-Vault/02-Client-side/WebSockets.md.tmp.51327.7fc44b444a09",
-    "BSCP-Vault/02-Client-side/WebSockets.md.tmp.51327.e8d4af83e402",
     "BSCP-Vault/02-Client-side/assets/WebSockets.png",
     "BSCP-Vault/02-Client-side/assets/Pasted image 20261207152554.png",
     "BSCP-Vault/02-Client-side/CSRF/CSRF-injection-cookie.md",
@@ -286,23 +299,10 @@
     "BSCP-Vault/02-Client-side/CSRF/CSRF-bypass-referer.md",
     "BSCP-Vault/02-Client-side/CSRF/CSRF-bypass-samesite.md",
     "BSCP-Vault/02-Client-side/CSRF/CSRF-bypass-jeton.md",
-    "BSCP-Vault/02-Client-side/CSRF.md.tmp.30516.9027d4d5ba79",
     "BSCP-Vault/02-Client-side/assets/Samesite.png",
     "BSCP-Vault/01-Server-side/SQL Injection/Second-order SQL injection.md",
     "BSCP-Vault/01-Server-side/SQL Injection/SQL injection using out-of-band techniques.md",
     "BSCP-Vault/01-Server-side/SQL Injection/SQL injection in different contexts.md",
-    "BSCP-Vault/01-Server-side/SQL Injection/Blind-SQL-injection.md",
-    "BSCP-Vault/01-Server-side/SQL Injection/Blind SQLi - Triggering time delay.md",
-    "BSCP-Vault/01-Server-side/SQL Injection/Error-based SQL Injection.md",
-    "BSCP-Vault/01-Server-side/Access-control/Access-control-escalade-horizontale.md",
-    "BSCP-Vault/01-Server-side/Access-control/Access-control-contournement-plateforme.md",
-    "BSCP-Vault/01-Server-side/Access-control/Access-control.md",
-    "BSCP-Vault/01-Server-side/File-upload/File-upload.md",
-    "evidence/20261106-web-analyst-error-based-review-2.md",
-    "BSCP-Vault/01-Server-side/SQL Injection/SQL-injection.md",
-    "BSCP-Vault/01-Server-side/Business-logic.md",
-    "BSCP-Vault/04-Essential-skills/Payloads-cheatsheet.md",
-    "Using-Burp-Suite.md",
     "BSCP-Vault/01-Server-side/assets/SSRF.png",
     "BSCP-Vault/assets/learning-path.png",
     "BSCP-Vault/assets/dashboard.png",
