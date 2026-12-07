@@ -69,12 +69,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "BSCP-Vault/02-Client-side/CSRF/CSRF-injection-cookie.md",
+                "file": "BSCP-Vault/02-Client-side/WebSockets.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "CSRF-injection-cookie"
+              "title": "WebSockets"
             }
           }
         ],
@@ -218,7 +218,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "BSCP-Vault/02-Client-side/CSRF/CSRF-injection-cookie.md",
+                "file": "BSCP-Vault/02-Client-side/WebSockets.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -258,14 +258,18 @@
       "obsidian-git:Open Git source control": false,
       "omnisearch:Omnisearch": false,
       "templater-obsidian:Templater": false,
-      "periodic-notes:Open today": false
+      "periodic-notes:Open today": false,
+      "tags-routes:Open tags routes": false
     }
   },
   "active": "466f0e8a9eef545a",
   "lastOpenFiles": [
+    "BSCP-Vault/02-Client-side/assets/WebSockets.png",
+    "BSCP-Vault/02-Client-side/assets/Pasted image 20261207152554.png",
+    "BSCP-Vault/02-Client-side/WebSockets.md",
+    "BSCP-Vault/02-Client-side/CSRF/CSRF-injection-cookie.md",
     "BSCP-Vault/02-Client-side/CSRF/CSRF.md",
     "BSCP-Vault/02-Client-side/CSRF/CSRF-bypass-referer.md",
-    "BSCP-Vault/02-Client-side/CSRF/CSRF-injection-cookie.md",
     "BSCP-Vault/02-Client-side/CSRF/CSRF-bypass-samesite.md",
     "BSCP-Vault/02-Client-side/CSRF/CSRF-bypass-jeton.md",
     "BSCP-Vault/02-Client-side/CSRF.md.tmp.30516.9027d4d5ba79",
@@ -298,7 +302,6 @@
     "BSCP-Vault/01-Server-side/SSRF/SSRF-systemes-back-end.md",
     "BSCP-Vault/01-Server-side/SSRF/SSRF-surfaces-cachees.md",
     "BSCP-Vault/01-Server-side/SSRF/SSRF-serveur-local.md",
-    "BSCP-Vault/01-Server-side/SSRF/SSRF-redirection-ouverte.md",
     "BSCP-Vault/01-Server-side/assets/SSRF.png",
     "BSCP-Vault/assets/learning-path.png",
     "BSCP-Vault/assets/dashboard.png",

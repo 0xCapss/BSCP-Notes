@@ -6,7 +6,10 @@ statut: à faire
 # WebSocket vulnerabilities
 
 ## En bref
-- 
+- Les WebSockets sont très utilisés dans les applications web modernes. Ils établissent via HTTP et permettent des connexions de longue durée avec une communication asynchrone dans les deux sens.
+- Usages: exécuter des actions utilisateurs, transmettre des informations sensibles.
+- Presque toutes les failles web possible avec HTTP classiques peuvent aussi apparaître dans les communications WebSocket.
+![](WebSockets.png)
 
 ## Types et variantes
 - 
