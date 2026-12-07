@@ -42,6 +42,7 @@ Certaines failles WebSocket ne se détectent pas et ne s'exploite qu'en manipula
 - **Condition**: la requête de handshake repose uniquement sur des cookies HTTP pour la session, sans jeton CSRF ni autre valeur imprévisible.
 - **Attaque**: l'attaquant héberge une page malveillante sur son domaine, ouvre une connexion WebSocket cross-site vers l'application vulnérable. L'application traite alors la connexion dans le contexte de session de la victime.
 - **Conséquence**: la page de l'attaquant peut envoyer des messages arbitraires au serveur et ainsi lire les messages renvoyés.
+- **Différence avec la CSRF**: l'intéraction est bidirectionnelle. L'attaquant envoie et lit, il ne se contente pas de déclencher une action à l'aveugle.
 
 ## Comment détecter
 - Détecter une faille WebSocket revient à manipuler les WebSockets d'une façon que l'application n'attends pas avec BurpSuite.
@@ -49,6 +50,8 @@ Certaines failles WebSocket ne se détectent pas et ne s'exploite qu'en manipula
 	- Intercepter et modifier les messages WebSocket.
 	- Rejouer et générer de nouveaux messages WebSockets
 	- Manipuler les connexions WebSockets.
+### Détecter un CSWSH
+- Le CSWSH état un CSRF sur le handshake, la première étape est d'examiner les handshakes WebSockets de l'appli
 ### Intercepter et modifier avec Burp Proxy
 1. Ouvrir le navigateur Burp.
 2. Utiliser la fonctionnalité de l'application qui passe par WebSocket. Vérifier qu'elle l'utilise bien : des entrées apparaissent dans l'onglet WebSockets history de Burp Proxy.
@@ -64,7 +67,10 @@ Certaines failles WebSocket ne se détectent pas et ne s'exploite qu'en manipula
 	- Cliquer sur l'icône en forme de crayon à coté de l'URL de la WebSocket. L'assistant permet de se connecter à une WebSocket déjà connecté, de cloner une connexion, ou de se reconnecter.
 	- Pour un clone ou une reconnexion, l'assistant affiche tous les détails de la requête de handshake: les modifier avant l'envoi.
 	- Clic sur Connect: Burp tente le handshake configuré et affiche le résultat. Si la nouvelle connexion est établie, on peut s'en servir pour envoyer des nouveaux messages dans Repeater.
-- 
+#### Impact
+- **Actions non autorisées au nom de la victime.** Comme en CSRF classique, l'attaquant envoie des messages arbitraires au serveur. Si l'application s'appuie sur des messages WebSocket émis par le client pour des actions sensibles, il génère ces messages depuis un autre domaine et déclenche ces actions.
+- **Récupération de données sensibles.** Grâce à l'interaction bidirectionnelle, il peut intercepter les messages émis par le serveur et capturer les données de la victime.
+
 ## Comment exploiter (principe)
 - 
 
