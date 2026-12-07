@@ -37,7 +37,11 @@ Certaines failles WebSocket ne se détectent pas et ne s'exploite qu'en manipula
 - Faille dans la gestion de session: le contexte de session de messages WebSocket est généralement celui du message de handshake.
 - Surface d'attaque introduite par les en-têtes HTTP personnalisés de l'application.
 ### Cross-site WebSocket hijacking (CSWSH)
-- Principe: l'att
+- **Principe**: l'attaquant établie une connexion WebSocket cross-site depuis un site qu'il contrôle. C'est une faille CSRF sur le handshake WebSocket.
+- **Impact**: actions privilégiées au nom de la victime, ou capture de données sensible auxquelles il a accès.
+- **Condition**: la requête de handshake repose uniquement sur des cookies HTTP pour la session, sans jeton CSRF ni autre valeur imprévisible.
+- **Attaque**: l'attaquant héberge une page malveillante sur son domaine, ouvre une connexion WebSocket cross-site vers l'application vulnérable. L'application traite alors la connexion dans le contexte de session de la victime.
+- **Conséquence**: la page de l'attaquant peut envoyer des messages arbitraires au serveur et ainsi lire les messages renvoyés.
 
 ## Comment détecter
 - Détecter une faille WebSocket revient à manipuler les WebSockets d'une façon que l'application n'attends pas avec BurpSuite.
